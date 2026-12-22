@@ -1,0 +1,8 @@
+{
+  "name": "Modelo de site para ateliê",
+  "description": "Modelo genérico de site para ateliês de costura sob medida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
