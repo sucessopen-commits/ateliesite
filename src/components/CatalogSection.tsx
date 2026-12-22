@@ -5,6 +5,7 @@ import { DRESSES, PALETTE, type Dress, type DressCategory } from '../dresses';
 import { toggleFavorite, useFavorites } from '../favorites';
 import { Modal } from './Modal';
 import { PhotoFrame } from './PhotoFrame';
+import { Reveal } from './Reveal';
 
 const FILTERS: ('Todos' | DressCategory)[] = ['Todos', 'Noiva', 'Madrinha', 'Festa'];
 
@@ -32,10 +33,10 @@ function FavoriteButton({ dress, className = '' }: { dress: Dress; className?: s
 function DressGrid({ dresses }: { dresses: Dress[] }) {
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-7 lg:grid-cols-3">
-      {dresses.map((dress) => (
-        <div key={dress.id} className="relative">
-          <a href={`#vestido-${dress.id}`} className="block">
-            <PhotoFrame url={dress.photo} alt={`Imagem ilustrativa: ${dress.name}`} compact className="aspect-[3/4] w-full" />
+      {dresses.map((dress, position) => (
+        <Reveal key={dress.id} className="relative" delay={(position % 3) * 130}>
+          <a href={`#vestido-${dress.id}`} className="group block">
+            <PhotoFrame url={dress.photo} alt={`Imagem ilustrativa: ${dress.name}`} compact className="aspect-[3/4] w-full" imgClassName="group-hover:scale-[1.04]" />
             <span className="mt-3 block font-serif text-[1.2rem] leading-snug">{dress.name}</span>
             <span className="block text-[12px] text-[#82786D]">
               {dress.category} · {dress.mode}
@@ -43,7 +44,7 @@ function DressGrid({ dresses }: { dresses: Dress[] }) {
             <span className="block text-[11px] text-[#82786D]">Imagem ilustrativa</span>
           </a>
           <FavoriteButton dress={dress} className="absolute right-2 top-2" />
-        </div>
+        </Reveal>
       ))}
     </div>
   );
@@ -72,7 +73,9 @@ export function CatalogSection() {
     <>
       <section id="galeria" className="scroll-mt-16 border-t border-[#E4DDD1] px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-light leading-[1.12]">Catálogo</h2>
+          <Reveal>
+            <h2 className="font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-light leading-[1.12]">Catálogo</h2>
+          </Reveal>
           <p className="mt-3 text-[13px] text-[#82786D]">
             Modelos de exemplo com imagens ilustrativas, a substituir pelas criações do ateliê
           </p>
@@ -91,32 +94,36 @@ export function CatalogSection() {
               </button>
             ))}
           </div>
-          <DressGrid dresses={list} />
+          <DressGrid key={filter} dresses={list} />
         </div>
       </section>
 
       <section id="madrinhas" className="scroll-mt-16 border-t border-[#E4DDD1] bg-[#F2EDE4] px-5 py-24 sm:px-8">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-light leading-[1.12]">Paleta das madrinhas</h2>
+          <Reveal>
+            <h2 className="font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-light leading-[1.12]">Paleta das madrinhas</h2>
+          </Reveal>
           <p className="mt-3 text-[13px] text-[#82786D]">Toque na cor do casamento.</p>
-          <div className="my-8 grid grid-cols-3 gap-4 sm:flex sm:gap-8">
-            {PALETTE.map((item) => (
-              <button
-                key={item.name}
-                type="button"
-                aria-pressed={color === item.name}
-                onClick={() => setColor(item.name)}
-                className="flex flex-col items-center gap-2 text-[12px] text-[#5A534B]"
-              >
-                <span
-                  className={`h-16 w-16 rounded-full ${color === item.name ? 'ring-2 ring-[#1C1A18] ring-offset-4 ring-offset-[#F2EDE4]' : ''}`}
-                  style={{ backgroundColor: item.hex }}
-                />
-                {item.name}
-              </button>
-            ))}
-          </div>
-          {color && byColor.length > 0 && <DressGrid dresses={byColor} />}
+          <Reveal delay={120}>
+            <div className="my-8 grid grid-cols-3 gap-4 sm:flex sm:gap-8">
+              {PALETTE.map((item) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  aria-pressed={color === item.name}
+                  onClick={() => setColor(item.name)}
+                  className="flex flex-col items-center gap-2 text-[12px] text-[#5A534B]"
+                >
+                  <span
+                    className={`h-16 w-16 rounded-full ${color === item.name ? 'ring-2 ring-[#1C1A18] ring-offset-4 ring-offset-[#F2EDE4]' : ''}`}
+                    style={{ backgroundColor: item.hex }}
+                  />
+                  {item.name}
+                </button>
+              ))}
+            </div>
+          </Reveal>
+          {color && byColor.length > 0 && <DressGrid key={color} dresses={byColor} />}
           {color && byColor.length === 0 && (
             <div className="max-w-sm">
               <p className="mb-4 font-serif text-2xl">Criamos sob medida nesta cor</p>

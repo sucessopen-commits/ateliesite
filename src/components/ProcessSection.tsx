@@ -1,3 +1,5 @@
+import { Reveal } from './Reveal';
+
 const PROCESS_STEPS = [
   {
     number: '01',
@@ -41,15 +43,21 @@ export function ProcessSection() {
         {/* Cabeçalho fixo em desktop */}
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <p className="text-[12px] font-normal tracking-[0.08em] text-[#8F734D]">
-              Passo a passo da criação
-            </p>
-            <h2 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.1rem)] font-light leading-[1.12] text-[#1C1A18]">
-              Do primeiro encontro ao último ajuste
-            </h2>
-            <p className="mt-6 max-w-sm text-[14px] leading-[1.8] font-light text-[#5A534B]">
-              Um processo tranquilo e transparente, pensado para que você se sinta acolhida em cada etapa da construção do seu vestido.
-            </p>
+            <Reveal>
+              <p className="text-[12px] font-normal tracking-[0.08em] text-[#8F734D]">
+                Passo a passo da criação
+              </p>
+            </Reveal>
+            <Reveal delay={120}>
+              <h2 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.1rem)] font-light leading-[1.12] text-[#1C1A18]">
+                Do primeiro encontro ao último ajuste
+              </h2>
+            </Reveal>
+            <Reveal delay={240}>
+              <p className="mt-6 max-w-sm text-[14px] leading-[1.8] font-light text-[#5A534B]">
+                Um processo tranquilo e transparente, pensado para que você se sinta acolhida em cada etapa da construção do seu vestido.
+              </p>
+            </Reveal>
           </div>
         </div>
 
@@ -57,7 +65,8 @@ export function ProcessSection() {
         <div className="lg:col-span-8">
           <ol className="divide-y divide-[#DFD6C7] border-t border-b border-[#DFD6C7]">
             {PROCESS_STEPS.map((step) => (
-              <li
+              <Reveal
+                as="li"
                 key={step.number}
                 className="grid grid-cols-1 gap-3 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-10"
               >
@@ -72,7 +81,7 @@ export function ProcessSection() {
                 <p className="text-[14px] leading-[1.75] font-light text-[#5A534B] sm:col-span-6">
                   {step.description}
                 </p>
-              </li>
+              </Reveal>
             ))}
           </ol>
         </div>

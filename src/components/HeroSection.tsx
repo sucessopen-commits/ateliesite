@@ -12,19 +12,19 @@ export function HeroSection() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Coluna editorial de texto */}
         <div className="flex flex-col justify-center lg:col-span-6 lg:pr-6">
-          <div className="mb-10 sm:mb-12">
+          <div className="hero-in mb-10 sm:mb-12">
             <BrandMark size="md" />
           </div>
 
-          <h1 className="max-w-xl font-serif text-[clamp(2.75rem,7.2vw,5.25rem)] font-light leading-[1.03] tracking-[-0.015em] text-[#1C1A18]">
+          <h1 className="hero-in [animation-delay:150ms] max-w-xl font-serif text-[clamp(2.75rem,7.2vw,5.25rem)] font-light leading-[1.03] tracking-[-0.015em] text-[#1C1A18]">
             Sob medida para o seu momento
           </h1>
 
-          <p className="mt-7 max-w-md text-[15px] leading-[1.75] font-light text-[#5A534B] sm:text-base">
+          <p className="hero-in [animation-delay:350ms] mt-7 max-w-md text-[15px] leading-[1.75] font-light text-[#5A534B] sm:text-base">
             Vestidos de noiva, festa e formatura criados com exclusividade, escuta atenta e acabamento artesanal em cada detalhe.
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-6">
+          <div className="hero-in [animation-delay:550ms] mt-10 flex flex-wrap items-center gap-6">
             <a
               href="#contato"
               className="inline-flex min-h-[50px] items-center justify-center gap-3 bg-[#1C1A18] px-8 py-3.5 text-[13px] font-normal tracking-[0.04em] text-[#FAF8F4] transition-colors duration-200 hover:bg-[#342F2A]"
@@ -43,7 +43,7 @@ export function HeroSection() {
         </div>
 
         {/* Coluna visual principal */}
-        <div className="flex flex-col lg:col-span-6">
+        <div className="hero-photo flex flex-col lg:col-span-6">
           <PhotoFrame
             url={SECTION_PHOTOS.hero.url}
             alt={SECTION_PHOTOS.hero.alt}

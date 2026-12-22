@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SERVICES_DATA, type ServiceConfig } from '../serviceOptions';
 import { PhotoFrame } from './PhotoFrame';
+import { Reveal } from './Reveal';
 import { ServicePanel } from './ServicePanel';
 
 export function ServicesSection() {
@@ -10,19 +11,21 @@ export function ServicesSection() {
   return (
     <section id="servicos" className="border-t border-[#E4DDD1] px-5 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 max-w-2xl sm:mb-20">
-          <p className="text-[12px] font-normal tracking-[0.08em] text-[#8F734D]">
-            O que fazemos
-          </p>
-          <h2 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-light leading-[1.12] text-[#1C1A18]">
-            Criação exclusiva e cuidado em cada ponto
-          </h2>
-        </div>
+        <Reveal>
+          <div className="mb-16 max-w-2xl sm:mb-20">
+            <p className="text-[12px] font-normal tracking-[0.08em] text-[#8F734D]">
+              O que fazemos
+            </p>
+            <h2 className="mt-4 font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-light leading-[1.12] text-[#1C1A18]">
+              Criação exclusiva e cuidado em cada ponto
+            </h2>
+          </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-14 md:grid-cols-3 md:gap-8 lg:gap-10">
-          {SERVICES_DATA.map((service) => (
+          {SERVICES_DATA.map((service, position) => (
+            <Reveal key={service.id} delay={position * 150}>
             <article
-              key={service.id}
               role="button"
               tabIndex={0}
               onClick={() => setActiveService(service)}
@@ -67,6 +70,7 @@ export function ServicesSection() {
                 </span>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>
