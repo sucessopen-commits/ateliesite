@@ -1,24 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', -apple-system, 'Segoe UI', sans-serif;
 
-  --color-ivory: #FAF8F4;
-  --color-linen: #F2EDE4;
-  --color-stone-soft: #E9E2D6;
-  --color-ink: #1C1A18;
-  --color-ink-muted: #5A534B;
-  --color-ink-subtle: #82786D;
-  --color-champagne: #B59970;
-  --color-champagne-deep: #8F734D;
-  --color-champagne-soft: #DFD2BD;
-  --color-hairline: #E4DDD1;
+  --color-cream: #F9F7F3;
+  --color-sand: #F3EFE8;
+  --color-line: #E8E2D8;
+  --color-ink: #231A17;
+  --color-muted: #7A716B;
+  --color-gold: #94764A;
+  --color-gold-light: #E3CFA5;
 }
 
 @layer base {
   html {
-    background-color: var(--color-ivory);
+    background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 300;
@@ -37,11 +34,11 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: var(--color-champagne);
+    outline-color: var(--color-gold);
   }
 
   :focus-visible {
-    outline: 1.5px solid var(--color-champagne-deep);
+    outline: 1.5px solid var(--color-gold);
     outline-offset: 2px;
   }
 }
@@ -52,15 +49,19 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-ivory);
+  background: var(--color-cream);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-champagne-soft);
+  background: var(--color-gold-light);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-champagne);
+  background: var(--color-gold);
+}
+
+section[id] {
+  scroll-margin-top: 72px;
 }
 
 @keyframes serviceBackdropIn {
