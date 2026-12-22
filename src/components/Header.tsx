@@ -7,7 +7,9 @@ const NAV_LINKS = [
   { href: '#sobre', label: 'O Ateliê' },
   { href: '#servicos', label: 'Serviços' },
   { href: '#processo', label: 'Processo' },
-  { href: '#galeria', label: 'Galeria' },
+  { href: '#galeria', label: 'Catálogo' },
+  { href: '#madrinhas', label: 'Madrinhas' },
+  { href: '#duvidas', label: 'Dúvidas' },
 ];
 
 export function Header() {

@@ -37,7 +37,7 @@ export function HeroSection() {
               href="#galeria"
               className="inline-flex min-h-[44px] items-center border-b border-[#B59970] pb-0.5 text-[13px] font-normal tracking-[0.03em] text-[#1C1A18] transition-colors duration-200 hover:border-[#1C1A18] hover:text-[#8F734D]"
             >
-              Ver inspirações
+              Ver catálogo
             </a>
           </div>
         </div>

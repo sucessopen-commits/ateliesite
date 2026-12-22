@@ -56,7 +56,7 @@ export function Footer() {
               Processo
             </a>
             <a href="#galeria" className="transition-colors hover:text-[#1C1A18]">
-              Galeria
+              Catálogo
             </a>
           </nav>
         </div>
