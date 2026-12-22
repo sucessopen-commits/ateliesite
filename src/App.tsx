@@ -2,7 +2,9 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
-import { GallerySection } from './components/GallerySection';
+import { CatalogSection } from './components/CatalogSection';
+import { Favorites } from './components/Favorites';
+import { VisitSection } from './components/VisitSection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ProcessSection } from './components/ProcessSection';
@@ -18,12 +20,14 @@ export default function App() {
         <AboutSection />
         <ServicesSection />
         <ProcessSection />
-        <GallerySection />
+        <CatalogSection />
+        <VisitSection />
         <ContactSection selectedOccasion="" />
       </main>
 
       <Footer />
       <FloatingWhatsApp />
+      <Favorites />
     </div>
   );
 }
